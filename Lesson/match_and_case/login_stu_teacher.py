@@ -128,7 +128,7 @@ while True:
                             tea_phone = int(input("Enter teacher phone number : "))
                           
                         else :
-                            os.system("cls")
+                            os.system("cls")            
                             print("teacher not found")
                     case 5 : 
                         del_id = int(input("Enter teacher id to delete "))
