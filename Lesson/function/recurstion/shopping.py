@@ -6,6 +6,10 @@ product_qty= " "
 search_barcode = " "
 update_barcode = " "
 delete_barcode = " "
+sale_barcode = " "
+sale_price = " "
+sale_qty = " "
+sale_cate = " "
 def add_pro():
     global product_barcode,product_name,product_price,product_cate,product_qty
     product_barcode=int(input("Enter the product barcode : "))
@@ -50,6 +54,24 @@ def delete_pro(delete_barcode):
         print("wrong barcode")
 
 
+def order():
+
+    global sale_barcode,sale_price,sale_qty,sale_cate
+    sale_barcode = int(input("Enter the barcode : "))
+    sale_price = int(input("Enter the price : " ))
+    sale_qty = int(input(" Enter the quantity : "))
+    sale_cate =input("Enter the category : ")
+
+def show_order():
+    print (f"barcode : {sale_barcode}")
+    print (f"price : {sale_price}")
+    print (f"quantity : {sale_qty}")
+    print (f"category : {sale_cate}")
+
+def calculate(sale_price,sale_qty):
+    #global sale_price,sale_qty
+    total = sale_price * sale_qty
+    print (f"total payment is : {total}")
 
 while True :
     print("1.product management ")
@@ -81,3 +103,18 @@ while True :
                 case 5:
                     delete_barcode = int(input("Enter product barcode to delete : "))
                     delete_pro(delete_barcode)
+        case  2:
+            print("1.user order")
+            print("2.show order")
+            print("3.caculate total")
+            print("4.exit")
+            sale=int(input("Enter a choice(1,2,3,4) : "))
+            match sale:
+                case 1:
+                    order()
+                case  2:
+                    show_order()
+                case 3 :
+                    calculate(sale_price,sale_qty)
+                case 4 :
+                    break
