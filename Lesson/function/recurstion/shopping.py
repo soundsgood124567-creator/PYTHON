@@ -5,6 +5,7 @@ product_cate= " "
 product_qty= " "
 search_barcode = " "
 update_barcode = " "
+delete_barcode = " "
 def add_pro():
     global product_barcode,product_name,product_price,product_cate,product_qty
     product_barcode=int(input("Enter the product barcode : "))
@@ -30,10 +31,23 @@ def search_pro(search_barcode):
         print("wrong barcode")
 
 def update_pro(update_barcode):
+    
     if update_barcode == product_barcode:
         add_pro()
     else:
          print("wrong barcode")
+
+def delete_pro(delete_barcode):
+    global product_barcode,product_name,product_price,product_cate,product_qty
+    if delete_barcode == product_barcode:
+        product_barcode = " "
+        product_name= " "
+        product_price= " "
+        product_cate= " "
+        product_qty= " "
+
+    else :
+        print("wrong barcode")
 
 
 
@@ -60,7 +74,10 @@ while True :
                     show_pro()
                 case 3:
                     search_barcode = int(input("Enter barcode to search : "))
-                    search_pro()
+                    search_pro(search_barcode)
                 case 4: 
                     update_barcode = int(input("Enter barcode to search : ")) 
-                    update_pro()
+                    update_pro(update_barcode)
+                case 5:
+                    delete_barcode = int(input("Enter product barcode to delete : "))
+                    delete_pro(delete_barcode)
